@@ -2,8 +2,8 @@
 
 A bioinformatics reproduction: rebuild Figure 1D of Piehl et al. 2022 (*Cell*) from
 the public GSE200164 data. The scientific result is the deliverable; the code exists
-to produce it. Read `01_PROJECT_OVERVIEW/STATUS.md` first, then
-`01_PROJECT_OVERVIEW/ANALYSIS_WALKTHROUGH.md` — it explains the biology and the analysis.
+to produce it. Read `README.md` first (question, findings, status), then
+`docs/analysis_walkthrough.md` — it explains the biology and the analysis.
 
 ## Working here
 
@@ -18,7 +18,7 @@ hand-verified values. A mistake in single-cell data rarely crashes anything — 
 produces a plausible-looking, wrong figure. That is the failure mode worth guarding.
 
 **Replicate the authors' steps wherever possible.** Every processing choice should
-match the authors' workflow (`05_REFERENCES/author_code/figure1d_author_workflow.R`)
+match the authors' workflow (`references/author_code/figure1d_author_workflow.R`)
 unless the new analysis — the PCA-vs-scGPT comparison and what follows from it —
 cannot be done that way. A departure is justified only by that need, never by
 preference or convention, and each one is stated in the code and the walkthrough
@@ -109,19 +109,19 @@ wanted here.
 ## Running it
 
 ```bash
-python 02_CODE/01_download_audit_build_anndata.py
-python 02_CODE/02_prepare_figure1d.py
-python 02_CODE/03_reproduce_figure1d.py
+python code/01_download_audit_build_anndata.py
+python code/02_prepare_figure1d.py
+python code/03_reproduce_figure1d.py
 ```
 
-Stages 04 and 05 are the scGPT comparison arm and are independent of the three above (Stages 06–15 are listed in `03_RESULTS/README.md`).
+Stages 04 and 05 are the scGPT comparison arm and are independent of the three above (all 21 stages and their commands are in `docs/reproducing.md`).
 Stage 04 needs the unpacked embedding bundle in `Age_trajectory/data/scgpt/` and Stage
 03's `seurat_input/` to check the two arms describe the same cells; Stage 05 reads
 finished artifacts only and can be run at any time.
 
 ```bash
-python 02_CODE/04_scgpt_figure1d.py
-python 02_CODE/05_audit_scgpt_gene_coverage.py
+python code/04_scgpt_figure1d.py
+python code/05_audit_scgpt_gene_coverage.py
 ```
 
 All stages must share a workspace (default `Age_trajectory/`). Every stage resumes
@@ -133,27 +133,31 @@ SCTransform runs and costs hours.
 
 ## Layout
 
-- `README.md` — short START HERE map. `01_PROJECT_OVERVIEW/` — `STATUS.md` (done /
-  next / scope) and `ANALYSIS_WALKTHROUGH.md` (the full scientific write-up).
-- `02_CODE/` — the pipeline; the only code that runs. Stages 03 and 04 do their real
+- `README.md` — the landing page: question, data, methods, findings, status, and the
+  key figures. Keep its numbers in step with the walkthrough.
+- `FIGURES.md` — the figure gallery, every figure grouped by analysis, current work
+  first and the superseded Harmony comparison last. It embeds the PNGs from
+  `Age_trajectory/results/figures/` directly; never copy figures elsewhere or link
+  them through symlinks, which do not render on GitHub. Add new figures here.
+- `docs/` — `analysis_walkthrough.md` (the full scientific write-up) and
+  `reproducing.md` (environment, run commands, stage map).
+- `code/` — the pipeline; the only code that runs. Stages 03 and 04 do their real
   work in a `.R` file, started automatically by the matching `.py` file. Scripts find
   the repo root as their parent's parent, so they must stay one level deep.
-- `03_RESULTS/` — navigation layer only: per-question READMEs plus relative symlinks
-  into `Age_trajectory/results/`. Never copy results here; add links.
-- `04_PAPER/` — outline and abstract.
-- `05_REFERENCES/` — the paper, its published figure, and the authors' own code
+- `references/` — the paper, its published figure, and the authors' own code
   (`author_code/figure1d_author_workflow.R`). Reference only, except
   `scgpt_vocab/default_census_vocab.json`, the gene vocabulary Stage 05 audits against.
 - `Age_trajectory/` — the pipeline workspace: generated output, resumable,
   git-ignored. Its `results/NN_*` stage directory names are read by the scripts and
   must not be renamed.
-- `ARCHIVE/` — superseded work: old notebooks, analysis logs, a legacy data README.
+- `archive/` — superseded work: old notebooks, analysis logs, the earlier paper
+  draft (written for the Harmony design, to be rewritten), a legacy data README.
   Nothing in the pipeline reads it.
 
 ## Before committing
 
 ```bash
-python3 02_CODE/check_repository.py
+python3 code/check_repository.py
 ```
 
 Guards against generated data entering git.

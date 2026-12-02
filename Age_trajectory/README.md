@@ -1,15 +1,16 @@
 # Generated pipeline workspace
 
-`Age_trajectory/` is the default workspace for the pipeline (Stages 01–15 under
-`02_CODE/`). It contains inputs downloaded by the pipeline, intermediate objects, audit
-records, expensive checkpoints, and final outputs. The directory is ignored by Git
-except for three things that are tracked on purpose: this README,
-`results/README.md`, and the PNGs under `results/figures/`. The figures are tracked so
-that the links in `03_RESULTS/` resolve on GitHub; everything else those links point to
-is only present after the pipeline has been run. The rules are in the repository
-`.gitignore`.
+`Age_trajectory/` is the default workspace for the pipeline (Stages 01–21 under
+`code/`). The name is historical: the project began as an aging analysis, which is now
+out of scope, and the scripts use this path by default. It contains inputs downloaded
+by the pipeline, intermediate objects, audit records, expensive checkpoints, and final
+outputs. The directory is ignored by Git except for three things that are tracked on
+purpose: this README, `results/README.md`, and the PNGs under `results/figures/`. The
+figures are tracked so that [`FIGURES.md`](../FIGURES.md) and the docs can show them on
+GitHub; the tables and checkpoints are only present after the pipeline has been run.
+The rules are in the repository `.gitignore`.
 
-Do not run files from this directory. Run the numbered commands under `02_CODE/` from
+Do not run files from this directory. Run the numbered commands under `code/` from
 the repository root. To use another workspace, pass the same `--workspace PATH` to
 every stage.
 
@@ -37,7 +38,13 @@ Age_trajectory/
     ├── 13_marker_discovery/         # Stage 13
     ├── 14_marker_evidence/          # Stage 14
     ├── 15_annotation/               # Stage 15
-    └── figures/                     # PNGs from Stages 03-15 (tracked in git)
+    ├── 16_singler_labels/           # Stage 16
+    ├── 17_biology_vs_donor/         # Stage 17 (17_biology_vs_donor_harmony_record/: earlier Harmony run)
+    ├── 18_singler_silhouette/       # Stage 18
+    ├── 19_arm_agreement/            # Stage 19
+    ├── 20_subclusters/              # Stage 20
+    ├── 21_subtypes/                 # Stage 21
+    └── figures/                     # PNGs from all stages (tracked in git)
 ```
 
 Stage 09 writes only to `results/figures/`. The `results/NN_*` names are read by the
